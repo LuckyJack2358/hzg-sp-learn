@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <OutputPath>bin\</OutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="Forguncy.Log.Abstractions">
+            <HintPath>C:\Program Files\Forguncy 11\Website\bin\Forguncy.Log.Abstractions.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="GrapeCity.Forguncy.SecurityProvider">
+          <HintPath>..\..\..\..\..\..\Program Files\ForguncyServer\WebSite\bin\GrapeCity.Forguncy.SecurityProvider.dll</HintPath>
+        </Reference>
+    </ItemGroup>
+	<ItemGroup>
+		<None Include="Config.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+	</ItemGroup>
+
+    <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+        <Exec Command="&quot;C:\Users\jack.cheng\OneDrive - GRAPECITY HOLDINGS LIMITED\桌面\DingTalk\PackageTools\ForguncySecurityProviderPackageTool.exe&quot; &quot;$(ProjectDir)\&quot; DingTalkSecurityProvider" />
+    </Target>
+</Project>
